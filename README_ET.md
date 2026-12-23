@@ -6,7 +6,7 @@ HTML sisaldab head/body/meta, pealkirju, lõike, span/div/a, kommentaare, järje
 Test: Chromium, 1440 ja 390 pikslit: põhielemendid, ankrulink, horisontaalse kerimise puudumine, JavaScripti vigade puudumine.
 
 ## 2. Isiklik veebileht WordPressis
-`wordpress/kino-notes.zip` on installitav kohandatud WordPressi teema; `wordpress/kino-notes/` on lähtekood. Kolm lehte (Avaleht, Projektid, Minust) on sisuhalduses loodud, menüü ja avaleht seadistatud. Demo kasutab päris WordPress 6.8 ja PHP 8.3, mitte staatilist HTML-i.
+`wordpress/kino-notes/` on kohandatud WordPressi teema lähtekood. Installitava ZIP-i saab luua käsuga `cd wordpress && zip -r kino-notes.zip kino-notes`. Kolm lehte (Avaleht, Projektid, Minust) on sisuhalduses loodud, menüü ja avaleht seadistatud. Demo kasutab päris WordPress 6.8 ja PHP 8.3, mitte staatilist HTML-i.
 
 ### Kohalik demo WordPress Playgroundiga
 Ava terminal selles kaustas, paigalda Node.js 20.18+ ning käivita:
@@ -15,4 +15,4 @@ npx @wp-playground/cli@3.1.72 server --wp=6.8 --php=8.3 --port=9421 --mount="$(p
 ```
 Ava http://127.0.0.1:9421/. Blueprint aktiveerib teema, loob lehed ja menüü. Alternatiiv: uues WordPressis paigalda ZIP teema ja käivita WP-CLI abil `wp eval-file /path/to/wordpress/setup.php` pärast teema aktiveerimist. Ära käivita setup.php olemasoleval tootmissaidil, kuna see muudab avalehe ja menüü seadeid.
 
-Test: päris WordPressi server tagastas HTTP 200; avaleht, Projektid ja Minust avanesid menüü kaudu, mobiilis puudus horisontaalne kerimine. Ekraanipildid on lisatud. Avalikku hostingu URL-i ei ole loodud.
+Test: päris WordPressi server tagastas HTTP 200; avaleht, Projektid ja Minust avanesid menüü kaudu, mobiilis puudus horisontaalne kerimine. Avalikku hostingu URL-i ei ole loodud.
