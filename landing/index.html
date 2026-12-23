@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KINO veebirakenduse õppeprojekti tutvustus">
+  <title>KINO — filmiõhtu algab siit</title>
+  <link rel="stylesheet" href="style.css">
+  <style> .eyebrow { letter-spacing: .14em; text-transform: uppercase; } </style>
+</head>
+<body>
+  <a class="skip" href="#main">Liigu sisu juurde</a>
+  <header class="shell header">
+    <a class="brand" href="#main">KINO<span>.</span></a>
+    <nav aria-label="Peamenüü"><a href="#projekt">Projekt</a><a href="#teekond">Teekond</a><a href="#kood">Kood</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <!-- Avalehe tutvustus -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Veebiarenduse õppeprojekt</p>
+        <h1 id="hero-title">Filmiõhtu<br>algab siit<span>.</span></h1>
+        <p class="intro">KINO on kino veebirakenduse prototüüp. Eesmärk on muuta filmide leidmine ja kinokülastuse planeerimine lihtsaks.</p>
+        <a class="button" href="#projekt">Tutvu projektiga <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="ticket"><div class="ticket-top"><span>KINO.</span><span>DEMO</span></div><div class="ticket-screen"><span class="play-icon"></span></div><div class="ticket-title">FILMIÕHTU</div><div class="ticket-bottom">ÕPPEPROJEKT <span>01</span></div></div>
+      </div>
+    </section>
+    <!-- Loendiga funktsioonid, kastimudeli näide -->
+    <section id="projekt" class="section">
+      <h2>Üks idee, kolm eesmärki.</h2>
+      <ul class="cards">
+        <li><span class="number">01</span><h3>Avasta filme</h3><p>Selge ülevaade filmidest ja nende kirjeldustest.</p></li>
+        <li><span class="number">02</span><h3>Vali seanss</h3><p>Arusaadav teave filmide toimumisaegade kohta.</p></li>
+        <li><span class="number">03</span><h3>Planeeri külastus</h3><p>Lihtne kasutajateekond ideest filmiõhtuni.</p></li>
+      </ul>
+    </section>
+    <section id="teekond" class="section journey">
+      <div><h2>Kuidas ideest prototüüp saab?</h2><p>Arendusprotsess algab kasutaja vajadustest.</p></div>
+      <ol><li>Nõuete ja kujunduse kavandamine</li><li>HTML-i ja CSS-i abil liidese loomine</li><li>Funktsionaalsuse testimine</li></ol>
+    </section>
+    <section id="kood" class="section source">
+      <div><h2>Vaata lähtekoodi.</h2><p style="font-weight: 500">Tutvu KINO projekti GitHubi repositooriumiga.</p></div>
+      <a class="button" href="https://github.com/ArtemipavlJusovski/cinema-project">GitHub →</a>
+    </section>
+  </main>
+  <footer class="shell footer">KINO · veebiarenduse õppeprojekt <span>HTML &amp; CSS</span></footer>
+</body>
+</html>
