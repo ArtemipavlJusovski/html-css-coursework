@@ -1,0 +1,17 @@
+{
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "6.8"
+  },
+  "steps": [
+    {
+      "step": "activateTheme",
+      "themeFolderName": "kino-notes"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once \"/wordpress/wp-load.php\";\n// Execute only on a fresh course demo WordPress installation with WP-CLI eval-file.\n$pages = array(\n  'Avaleht' => '<!-- wp:paragraph --><p>Siin tutvustan oma veebiarenduse õppeprojekte, õpitut ja edasist arengut.</p><!-- /wp:paragraph --><!-- wp:heading --><h2>Minu fookus</h2><!-- /wp:heading --><!-- wp:list --><ul><li>HTML ja CSS</li><li>Veebirakenduste arendus</li><li>Tarkvara testimine</li></ul><!-- /wp:list -->',\n  'Projektid' => '<!-- wp:heading --><h2>KINO veebirakendus</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Kino veebirakenduse prototüübi eesmärk on võimaldada filmidega tutvumist ja kinokülastuse planeerimist.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href=\"https://github.com/ArtemipavlJusovski/cinema-project\">KINO lähtekood GitHubis</a></p><!-- /wp:paragraph -->',\n  'Minust' => '<!-- wp:paragraph --><p>Õpin tarkvaraarendust. Veebiprojektide kaudu teen praktikat kasutajaliidese kujundamise, programmeerimise ja testimisega.</p><!-- /wp:paragraph --><!-- wp:heading --><h2>Arengu eesmärk</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Luua selgeid, ligipääsetavaid ja testitavaid veebilahendusi.</p><!-- /wp:paragraph -->'\n);\n$ids = array();\nforeach ($pages as $title => $content) {\n    $old = get_page_by_title($title);\n    $ids[$title] = $old ? $old->ID : wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>$title,'post_content'=>$content), true);\n    if (is_wp_error($ids[$title])) throw new Exception($ids[$title]->get_error_message());\n}\nupdate_option('blogname', 'Artemi · õppeportfoolio');\nupdate_option('blogdescription', 'Veebiarendus ja projektid');\nupdate_option('show_on_front', 'page');\nupdate_option('page_on_front', $ids['Avaleht']);\n$menu = wp_get_nav_menu_object('Peamenüü');\n$menu_id = $menu ? $menu->term_id : wp_create_nav_menu('Peamenüü');\nif (!$menu) foreach ($ids as $title => $id) wp_update_nav_menu_item($menu_id, 0, array('menu-item-title'=>$title,'menu-item-object'=>'page','menu-item-object-id'=>$id,'menu-item-type'=>'post_type','menu-item-status'=>'publish'));\nset_theme_mod('nav_menu_locations', array('primary'=>$menu_id));\n"
+    }
+  ]
+}
